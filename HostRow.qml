@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // One host line: connection dot, name + OS, update/security/reboot badges.
@@ -8,10 +9,10 @@ RowLayout {
   id: root
 
   property var host: null
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
   property string fontFamily: Style.font.family
-  property color accent: Color.accent
-  property color urgent: Color.urgent
+  property color accent: Commons.Color.accent
+  property color urgent: Commons.Color.urgent
   property int staleAfterMin: 1440
 
   width: parent ? parent.width : 200

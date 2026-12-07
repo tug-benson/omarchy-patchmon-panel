@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // Small dashboard card: glyph + value + label, themed like PatchMon's cards.
@@ -10,7 +11,7 @@ BorderSurface {
   property string glyph: ""
   property string label: ""
   property string value: ""
-  property color tint: Color.foreground
+  property color tint: Commons.Color.foreground
   property color cardBackground: "transparent"
   property color valueColor: "#ffffff"
   property string fontFamily: Style.font.family

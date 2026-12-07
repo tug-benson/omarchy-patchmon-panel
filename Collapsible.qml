@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // Click-to-collapse section header with a count badge.
@@ -9,9 +10,9 @@ Item {
 
   property string title: ""
   property string badge: ""
-  property color badgeColor: Color.foreground
+  property color badgeColor: Commons.Color.foreground
   property bool defaultOpen: false
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
   property string fontFamily: Style.font.family
   property bool openState: defaultOpen
 

@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // Bar-widget entry point. Displays the PatchMon health glyph in the bar and
@@ -12,6 +13,7 @@ BarWidget {
 
   readonly property bool opened: panelLoader.item ? panelLoader.item.opened === true : false
   readonly property bool popoutSwitchClosing: panelLoader.item ? panelLoader.item.popoutSwitchClosing === true : false
+  readonly property color barForeground: bar ? bar.barForeground : Commons.Color.foreground
 
   function open() { if (panelLoader.item) panelLoader.item.open() }
   function close() { if (panelLoader.item) panelLoader.item.close() }
@@ -25,13 +27,21 @@ BarWidget {
     if ("settings" in target) target.settings = root.settings
     if ("anchorItem" in target) target.anchorItem = button
     if ("hostWidget" in target) target.hostWidget = root
+    if ("vertical" in target) target.vertical = root.vertical
+    if ("fixedEdge" in target) target.fixedEdge = root.fixedEdge
+    if ("barSize" in target) target.barSize = root.barSize
+    if ("underFullscreen" in target) target.underFullscreen = root.underFullscreen
   }
 
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  implicitWidth: root.vertical ? Math.max(1, root.barSize) : button.implicitWidth
+  implicitHeight: root.vertical ? button.implicitHeight : Math.max(1, root.barSize)
 
   onBarChanged: injectPanel()
   onSettingsChanged: injectPanel()
+  onVerticalChanged: Qt.callLater(root.injectPanel)
+  onFixedEdgeChanged: Qt.callLater(root.injectPanel)
+  onBarSizeChanged: Qt.callLater(root.injectPanel)
+  onUnderFullscreenChanged: Qt.callLater(root.injectPanel)
 
   Loader {
     id: panelLoader
@@ -49,7 +59,7 @@ BarWidget {
     anchors.fill: parent
     bar: root.bar
     text: panelLoader.item ? panelLoader.item.barIcon : "\uF233"
-    foreground: panelLoader.item ? panelLoader.item.statusColor : Color.foreground
+    foreground: panelLoader.item ? panelLoader.item.statusColor : root.barForeground
     slotSize: Style.bar.iconSlot
     tooltipText: panelLoader.item ? panelLoader.item.tooltipText : "PatchMon"
     onPressed: function (b) {

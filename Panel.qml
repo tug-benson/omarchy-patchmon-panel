@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Panel {
@@ -46,6 +47,10 @@ Panel {
   // Injected by BarWidget.injectPanel() so the panel anchors to the bar button.
   property var anchorItem: null
   property var hostWidget: null
+  property bool vertical: false
+  property string fixedEdge: "center"
+  property int barSize: Style.bar.sizeHorizontal
+  property bool underFullscreen: false
 
   function switchPanel(direction) {
     if (root.bar && typeof root.bar.switchPanelFrom === "function")
@@ -55,16 +60,16 @@ Panel {
 
   // ---- theme shortcuts ----------------------------------------------------
   // Popup content keys off the *popup* surface tokens so text stays readable
-  // against the panel background (Color.popups.background), not the bar's.
-  readonly property color fg: Color.popups.text
-  readonly property color dim: Color.muted
-  readonly property color accent: Color.accent
-  readonly property color urgent: Color.urgent
+  // against the panel background (Commons.Color.popups.background), not the bar's.
+  readonly property color fg: Commons.Color.popups.text
+  readonly property color dim: Commons.Color.muted
+  readonly property color accent: Commons.Color.accent
+  readonly property color urgent: Commons.Color.urgent
   readonly property string ff: root.bar ? root.bar.fontFamily : "monospace"
   // Bar-icon tokens (contrast against the bar surface, not the popup).
-  readonly property color barFg: root.bar ? root.bar.foreground : Color.foreground
-  readonly property color barAccent: root.bar ? root.bar.accent : Color.accent
-  readonly property color barUrgent: root.bar ? root.bar.urgent : Color.urgent
+  readonly property color barFg: root.barForeground
+  readonly property color barAccent: Commons.Color.accent
+  readonly property color barUrgent: root.bar ? root.bar.urgent : Commons.Color.urgent
 
   // ---- glyphs (Font Awesome, patched into the Omarchy nerd font) ----------
   readonly property string gServer: "\uF233"
@@ -506,11 +511,11 @@ Panel {
     id: sg
     property string title: ""
     property var model: []
-    property color dotColor: Color.foreground
-    property color foreground: Color.foreground
+    property color dotColor: Commons.Color.foreground
+    property color foreground: Commons.Color.foreground
     property string fontFamily: Style.font.family
-    property color accent: Color.accent
-    property color urgent: Color.urgent
+    property color accent: Commons.Color.accent
+    property color urgent: Commons.Color.urgent
     property int staleAfterMin: 1440
 
     width: parent.width

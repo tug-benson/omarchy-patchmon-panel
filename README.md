@@ -59,13 +59,14 @@ i.e. security updates weigh most, then pending reboots, then outstanding
 updates. It is a quick at-a-glance health indicator, not an audit — treat it
 as such.
 
-## Requirements
+## Dependencies
 
-- Omarchy (Quickshell shell) on the client.
+- Omarchy 4.6 (Quickshell / Qt 6.12) on the client.
 - A reachable PatchMon **2.x** instance.
 - An **Integration API** token with the `host:get` scope
   (Settings → Integrations → API). This is a *different* token type from the
   GetHomepage widget token.
+- `bash`, `curl`, `python3` and `base64` for the bundled fetch script.
 
 ## Install
 
@@ -76,14 +77,9 @@ git clone https://github.com/tug-benson/omarchy-patchmon-panel \
   ~/.config/omarchy/plugins/io.github.tug-benson.patchmon
 ```
 
-Or symlink it during development:
+## Usage
 
-```bash
-ln -s /path/to/omarchy-patchmon-panel \
-  ~/.config/omarchy/plugins/io.github.tug-benson.patchmon
-```
-
-Then add the widget to a bar section in `~/.config/omarchy/shell.json`, e.g.
+Add the widget to a bar section in `~/.config/omarchy/shell.json`, e.g.
 under `bar.layout.right`:
 
 ```json
@@ -111,6 +107,18 @@ The shell hot-reloads on save. Click the server icon to open the panel.
 | `apiSecret` | string | — | Integration API token secret |
 | `hostGroup` | string | `""` | Optional: only show one PatchMon host group |
 | `refreshIntervalSec` | int | `60` | Poll interval (clamped 15–600) |
+
+## Removal
+
+Remove the widget's entry from `bar.layout.*` in
+`~/.config/omarchy/shell.json` and save; the shell hot-reloads without it.
+Then delete the plugin directory:
+
+```bash
+rm -rf ~/.config/omarchy/plugins/io.github.tug-benson.patchmon
+```
+
+Revoke the Integration API token in PatchMon if the plugin is no longer used.
 
 ## How it works
 
